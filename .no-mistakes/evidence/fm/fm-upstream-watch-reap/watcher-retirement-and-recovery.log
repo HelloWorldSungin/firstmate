@@ -1,0 +1,148 @@
+
+>>> test_interrupted_unready_arm_joins_watcher_within_adapter_retirement_window before-snapshot
+
+--- arm.out ---
+
+--- state/.watcher-down ---
+pending:downtime:863022.1796699769.j8REhp
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=862990	watcher_pid=863022	origin=started	started_at=1796699769	ended_at=1796699769	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=999999	lock_before=pid:none|identity:none	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue.lock/pid ---
+862883
+
+watch-arm: an unready arm retires after queue contention (before-snapshot)
+
+>>> test_interrupted_unready_arm_joins_watcher_within_adapter_retirement_window released
+
+--- arm.out ---
+
+--- state/.watcher-down ---
+pending:downtime:865736.1796699770.Ud6ak1
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=865712	watcher_pid=865736	origin=started	started_at=1796699770	ended_at=1796699770	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=999999	lock_before=pid:none|identity:none	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.lock/pid ---
+863801
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: an unready arm retires after queue contention (released)
+
+>>> test_interrupted_unready_arm_joins_watcher_within_adapter_retirement_window retained
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- arm.out ---
+
+--- state/.watcher-down ---
+acked:handling:867120.1796699771.WexHlP
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=868848	watcher_pid=868873	origin=started	started_at=1796699771	ended_at=1796699772	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=999999	lock_before=pid:none|identity:none	lock_after=pid:868873|identity:linux-starttime=33914872	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.watch.lock/pid ---
+868873
+
+--- state/.wake-queue.lock/pid ---
+866962
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: an unready arm retires after queue contention (retained)
+
+>>> test_interrupted_unready_arm_joins_watcher_within_adapter_retirement_window reap
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- arm.out ---
+
+--- state/.watcher-down ---
+acked:handling:869936.1796699772.WGM8kl
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=871004	watcher_pid=871019	origin=started	started_at=1796699772	ended_at=1796699774	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=999999	lock_before=pid:none|identity:none	lock_after=pid:871019|identity:linux-starttime=33914986	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: an unready arm retires after queue contention (reap)
+
+>>> test_interrupted_arm_joins_watcher_within_host_retirement_window
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- arm.out ---
+watcher: started pid=874985 (beacon fresh)
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=874929	watcher_pid=874985	origin=started	started_at=1796699774	ended_at=1796699782	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=8	lock_before=pid:874985|identity:linux-starttime=33915145	lock_after=pid:874985|identity:linux-starttime=33915145	successor=none
+
+--- state/.watch.lock/pid ---
+874985
+
+watch-arm: an interrupted arm joins its watcher within the host retirement window
+
+>>> test_take_over_owns_a_fresh_cycle_and_keeps_queued_work_surfacing
+
+--- owner.out ---
+watcher: started pid=895879 (beacon fresh)
+watcher: FAILED - watcher cycle exited 143 without an actionable reason
+
+--- owner2.out ---
+watcher: started pid=907978 (beacon fresh) recovery-generation=900229.1796699786.LpSmKQ
+watcher: FAILED - watcher cycle exited 143 without an actionable reason
+
+--- arm.out ---
+check: rearm-resurface
+
+--- state/.watcher-down ---
+announced:downtime:908592.1796699786.rkZYkw
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=895850	watcher_pid=895879	origin=started	started_at=1796699782	ended_at=1796699783	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=1	lock_before=pid:895879|identity:linux-starttime=33915942	lock_after=pid:none|identity:none	successor=none
+arm_pid=899312	watcher_pid=895879	origin=attached	started_at=1796699783	ended_at=1796699783	exit_code=unknown	signal=unknown	reason=taken-over	beacon_age=1	lock_before=pid:895879|identity:linux-starttime=33915942	lock_after=pid:none|identity:none	successor=started:900229
+arm_pid=899312	watcher_pid=900229	origin=started	started_at=1796699783	ended_at=1796699786	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=1	lock_before=pid:900229|identity:linux-starttime=33916039	lock_after=pid:none|identity:none	successor=none
+arm_pid=907949	watcher_pid=907978	origin=started	started_at=1796699786	ended_at=1796699787	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=1	lock_before=pid:907978|identity:linux-starttime=33916376	lock_after=pid:none|identity:none	successor=none
+arm_pid=908734	watcher_pid=907978	origin=attached	started_at=1796699786	ended_at=1796699787	exit_code=unknown	signal=unknown	reason=taken-over	beacon_age=1	lock_before=pid:907978|identity:linux-starttime=33916376	lock_after=pid:none|identity:none	successor=none
+arm_pid=908734	watcher_pid=909380	origin=started	started_at=1796699787	ended_at=1796699787	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:none|identity:none	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+1796699786	2	signal	take-over	signal: fixture still queued for main
+
+--- state/.wake-queue.seq ---
+2
+
+watch-arm: --take-over owns a fresh cycle without a recovery wake and still surfaces queued work
+
+>>> test_take_over_preserves_downtime_from_watcher_self_exit
+watcher: secondmate liveness check failed
+
+--- owner.out ---
+watcher: started pid=910426 (beacon fresh)
+watcher: FAILED - watcher cycle exited 1 without an actionable reason
+
+--- arm.out ---
+check: rearm-resurface
+
+--- state/.watcher-down ---
+announced:downtime:910426.1796699789.hKgKpY
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=910384	watcher_pid=910426	origin=started	started_at=1796699787	ended_at=1796699789	exit_code=1	signal=none	reason=nonzero-exit	beacon_age=0	lock_before=pid:910426|identity:linux-starttime=33916483	lock_after=pid:none|identity:none	successor=none
+arm_pid=912164	watcher_pid=910426	origin=attached	started_at=1796699788	ended_at=1796699789	exit_code=unknown	signal=unknown	reason=taken-over-unconfirmed-stop	beacon_age=0	lock_before=pid:910426|identity:linux-starttime=33916483	lock_after=pid:none|identity:none	successor=none
+arm_pid=912164	watcher_pid=914392	origin=started	started_at=1796699789	ended_at=1796699789	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:none|identity:none	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: takeover preserves self-exit downtime and surfaces a recovery wake

@@ -1,0 +1,223 @@
+
+>>> test_contended_stop_handover take-over forwarded
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- owner.out ---
+watcher: started pid=856815 (beacon fresh)
+watcher: FAILED - watcher cycle exited 143 without an actionable reason
+
+--- arm.out ---
+watcher: started pid=859416 (beacon fresh)
+
+--- state/.watcher-down ---
+pending:downtime:859416.1796699768.81EO6s
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=856777	watcher_pid=856815	origin=started	started_at=1796699766	ended_at=1796699768	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=1	lock_before=pid:856815|identity:linux-starttime=33914394	lock_after=pid:856815|identity:linux-starttime=33914394	successor=none
+arm_pid=857734	watcher_pid=856815	origin=attached	started_at=1796699767	ended_at=1796699768	exit_code=unknown	signal=unknown	reason=taken-over	beacon_age=1	lock_before=pid:856815|identity:linux-starttime=33914394	lock_after=pid:none|identity:none	successor=started:859416
+arm_pid=857734	watcher_pid=859416	origin=started	started_at=1796699768	ended_at=1796699768	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=0	lock_before=pid:859416|identity:linux-starttime=33914532	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: take-over handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+>>> test_contended_stop_handover take-over forwarded 1 stalled
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- owner.out ---
+watcher: started pid=861690 (beacon fresh)
+watcher: FAILED - watcher cycle exited 143 without an actionable reason
+
+--- arm.out ---
+watcher: started pid=864028 (beacon fresh)
+
+--- state/.watcher-down ---
+pending:downtime:864028.1796699770.7O1gUo
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=861660	watcher_pid=861690	origin=started	started_at=1796699769	ended_at=1796699770	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=1	lock_before=pid:861690|identity:linux-starttime=33914625	lock_after=pid:861690|identity:linux-starttime=33914625	successor=none
+arm_pid=862409	watcher_pid=861690	origin=attached	started_at=1796699769	ended_at=1796699770	exit_code=unknown	signal=unknown	reason=taken-over	beacon_age=1	lock_before=pid:861690|identity:linux-starttime=33914625	lock_after=pid:none|identity:none	successor=started:864028
+arm_pid=862409	watcher_pid=864028	origin=started	started_at=1796699770	ended_at=1796699770	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=0	lock_before=pid:864028|identity:linux-starttime=33914725	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: take-over handles a retained singleton (forwarded TERM, cleanup bound 1, ledger stalled)
+
+>>> test_contended_stop_handover take-over forwarded 1 arm-interrupted
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- owner.out ---
+watcher: started pid=866974 (beacon fresh)
+watcher: FAILED - watcher cycle exited 143 without an actionable reason
+
+--- arm.out ---
+watcher: started pid=871683 (beacon fresh)
+check: rearm-resurface
+
+--- state/.watcher-down ---
+announced:downtime:871683.1796699773.UKkhfZ
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=866931	watcher_pid=866974	origin=started	started_at=1796699771	ended_at=1796699772	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=1	lock_before=pid:866974|identity:linux-starttime=33914821	lock_after=pid:866974|identity:linux-starttime=33914821	successor=none
+arm_pid=868121	watcher_pid=866974	origin=attached	started_at=1796699771	ended_at=1796699773	exit_code=unknown	signal=unknown	reason=taken-over-unconfirmed-stop	beacon_age=2	lock_before=pid:866974|identity:linux-starttime=33914821	lock_after=pid:866974|identity:linux-starttime=33914821	successor=started:871683
+arm_pid=868121	watcher_pid=871683	origin=started	started_at=1796699773	ended_at=1796699773	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:871683|identity:linux-starttime=33915027	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: take-over handles a retained singleton (forwarded TERM, cleanup bound 1, ledger arm-interrupted)
+
+>>> test_contended_stop_handover take-over external
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- owner.out ---
+watcher: started pid=873982 (beacon fresh)
+watcher: FAILED - watcher cycle exited 143 without an actionable reason
+
+--- stop.out ---
+watcher: stopped pid=873982
+
+--- arm.out ---
+watcher: started pid=876628 (beacon fresh)
+check: rearm-resurface
+
+--- state/.watcher-down ---
+announced:downtime:876628.1796699775.5CENCj
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=873944	watcher_pid=873982	origin=started	started_at=1796699774	ended_at=1796699775	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=1	lock_before=pid:873982|identity:linux-starttime=33915117	lock_after=pid:873982|identity:linux-starttime=33915117	successor=none
+arm_pid=874799	watcher_pid=873982	origin=attached	started_at=1796699774	ended_at=1796699775	exit_code=unknown	signal=unknown	reason=taken-over-unconfirmed-stop	beacon_age=1	lock_before=pid:873982|identity:linux-starttime=33915117	lock_after=pid:873982|identity:linux-starttime=33915117	successor=started:876628
+arm_pid=874799	watcher_pid=876628	origin=started	started_at=1796699775	ended_at=1796699775	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:876628|identity:linux-starttime=33915221	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: take-over handles a retained singleton (external TERM, cleanup bound 1)
+
+>>> test_contended_stop_handover interrupt forwarded
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- owner.out ---
+watcher: started pid=878896 (beacon fresh)
+
+--- arm.out ---
+watcher: started pid=880898 (beacon fresh)
+
+--- state/.watcher-down ---
+pending:downtime:880898.1796699777.XsPkVO
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=878880	watcher_pid=878896	origin=started	started_at=1796699776	ended_at=1796699777	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=1	lock_before=pid:878896|identity:linux-starttime=33915315	lock_after=pid:878896|identity:linux-starttime=33915315	successor=none
+arm_pid=880883	watcher_pid=880898	origin=started	started_at=1796699777	ended_at=1796699777	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=0	lock_before=pid:880898|identity:linux-starttime=33915423	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: interrupt handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+>>> test_contended_stop_handover interrupt forwarded 1 '' early
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- owner.out ---
+watcher: started pid=884480 (beacon fresh)
+
+--- arm.out ---
+watcher: started pid=888953 (beacon fresh)
+
+--- state/.watcher-down ---
+pending:downtime:888953.1796699780.xInfqe
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=884442	watcher_pid=884480	origin=started	started_at=1796699778	ended_at=1796699780	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=2	lock_before=pid:884480|identity:linux-starttime=33915570	lock_after=pid:884480|identity:linux-starttime=33915570	successor=none
+arm_pid=888912	watcher_pid=888953	origin=started	started_at=1796699780	ended_at=1796699780	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=0	lock_before=pid:888953|identity:linux-starttime=33915720	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: interrupt handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+>>> test_contended_stop_handover interrupt forwarded 1 '' detach
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- owner.out ---
+watcher: started pid=893387 (beacon fresh)
+
+--- arm.out ---
+watcher: started pid=895722 (beacon fresh)
+
+--- state/.watcher-down ---
+pending:downtime:895722.1796699782.AkllVP
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=893370	watcher_pid=893387	origin=started	started_at=1796699781	ended_at=1796699782	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=1	lock_before=pid:893387|identity:linux-starttime=33915855	lock_after=pid:893387|identity:linux-starttime=33915855	successor=none
+arm_pid=895683	watcher_pid=895722	origin=started	started_at=1796699782	ended_at=1796699782	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=0	lock_before=pid:895722|identity:linux-starttime=33915938	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: interrupt handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+>>> test_contended_stop_handover interrupt forwarded 5
+
+--- owner.out ---
+watcher: started pid=901441 (beacon fresh)
+
+--- arm.out ---
+watcher: started pid=914769 (beacon fresh)
+
+--- state/.watcher-down ---
+pending:downtime:914769.1796699789.Xa1CSz
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=901419	watcher_pid=901441	origin=started	started_at=1796699783	ended_at=1796699789	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=6	lock_before=pid:901441|identity:linux-starttime=33916076	lock_after=pid:901441|identity:linux-starttime=33916076	successor=none
+arm_pid=914738	watcher_pid=914769	origin=started	started_at=1796699789	ended_at=1796699789	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=0	lock_before=pid:914769|identity:linux-starttime=33916640	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: interrupt handles a retained singleton (forwarded TERM, cleanup bound 5)
+
+>>> test_contended_stop_handover interrupt external
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- owner.out ---
+watcher: started pid=918012 (beacon fresh)
+
+--- stop.out ---
+watcher: stopped pid=918012
+
+--- arm.out ---
+watcher: started pid=919825 (beacon fresh)
+check: rearm-resurface
+
+--- state/.watcher-down ---
+announced:downtime:919825.1796699791.vecGXp
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=917985	watcher_pid=918012	origin=started	started_at=1796699790	ended_at=1796699791	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=1	lock_before=pid:918012|identity:linux-starttime=33916737	lock_after=pid:918012|identity:linux-starttime=33916737	successor=none
+arm_pid=919808	watcher_pid=919825	origin=started	started_at=1796699791	ended_at=1796699791	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:919825|identity:linux-starttime=33916825	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: interrupt handles a retained singleton (external TERM, cleanup bound 1)

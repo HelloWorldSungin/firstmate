@@ -1,0 +1,22 @@
+Executing test_contended_stop_handover interrupt forwarded 1   marker
+
+[marker published after the stop snapshot]
+pending:downtime:1382523.1796700169.NUuVtf
+
+watch-arm: interrupt handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+[owner.out]
+watcher: started pid=1380740 (beacon fresh)
+
+[arm.out]
+check: rearm-resurface
+
+[state/.watch-cycle-exits.log]
+arm_pid=1380707	watcher_pid=1380740	origin=started	started_at=1796700169	ended_at=1796700170	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=1	lock_before=pid:1380740|identity:linux-starttime=33954633 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	lock_after=pid:1380740|identity:linux-starttime=33954633 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	successor=none
+arm_pid=1385175	watcher_pid=1385197	origin=started	started_at=1796700170	ended_at=1796700170	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:1380740|identity:linux-starttime=33954633 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	lock_after=pid:none|identity:none	successor=none
+
+[state/.watcher-down]
+announced:downtime:1382523.1796700169.NUuVtf
+
+[marker captured before stop]
+acked:handling:1378264.1796700168.OFteW8

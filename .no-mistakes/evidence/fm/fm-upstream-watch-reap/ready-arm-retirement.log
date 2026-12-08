@@ -1,0 +1,13 @@
+Executing test_interrupted_arm_joins_watcher_within_host_retirement_window
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+watch-arm: an interrupted arm joins its watcher within the host retirement window
+
+[arm.out]
+watcher: started pid=1352405 (beacon fresh)
+
+[state/.watch-cycle-exits.log]
+arm_pid=1352384	watcher_pid=1352405	origin=started	started_at=1796700155	ended_at=1796700164	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=8	lock_before=pid:1352405|identity:linux-starttime=33953303 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	lock_after=pid:1352405|identity:linux-starttime=33953303 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	successor=none
+
+[state/.watch.lock/pid]
+1352405

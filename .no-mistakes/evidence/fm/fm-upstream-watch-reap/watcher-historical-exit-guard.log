@@ -1,0 +1,63 @@
+
+>>> test_contended_stop_handover take-over forwarded 1
+Before stop: marker=acked:handling:1015226.1796699870.tIURpU queue_sequence=1 watcher=1016447
+At stop: marker=acked:handling:1015226.1796699870.tIURpU queue_sequence=1
+watcher: recovery state could not be persisted; retaining stale lock evidence
+After cleanup timeout: retained_owner=1016447 marker=acked:handling:1015226.1796699870.tIURpU
+Current watcher wait status=1
+At resurface: marker=announced:downtime:1020845.1796699874.UOVPKJ queue_sequence=1 queue_bytes=0
+
+--- owner.out ---
+watcher: started pid=1016447 (beacon fresh)
+watcher: FAILED - watcher cycle exited 1 without an actionable reason
+
+--- arm.out ---
+watcher: started pid=1020845 (beacon fresh)
+check: rearm-resurface
+
+--- state/.watcher-down ---
+announced:downtime:1020845.1796699874.UOVPKJ
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=1016431	watcher_pid=1016447	origin=started	started_at=1796699870	ended_at=1796699874	exit_code=1	signal=none	reason=nonzero-exit	beacon_age=4	lock_before=pid:1016447|identity:linux-starttime=33924768	lock_after=pid:1016447|identity:linux-starttime=33924768	successor=none
+arm_pid=1017258	watcher_pid=1016447	origin=attached	started_at=1796699871	ended_at=1796699874	exit_code=unknown	signal=unknown	reason=taken-over-unconfirmed-stop	beacon_age=4	lock_before=pid:1016447|identity:linux-starttime=33924768	lock_after=pid:1016447|identity:linux-starttime=33924768	successor=started:1020845
+arm_pid=1017258	watcher_pid=1020845	origin=started	started_at=1796699874	ended_at=1796699874	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:1020845|identity:linux-starttime=33925124	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: take-over handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+>>> test_contended_stop_handover take-over forwarded 1
+Persisted synthetic prior-boot exit:
+arm_pid=1024317	watcher_pid=1024349	origin=started	started_at=1	ended_at=2	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=0	lock_before=none	lock_after=pid:1024349	successor=none
+Before stop: marker=acked:handling:1022710.1796699874.5267xa queue_sequence=1 watcher=1024349
+At stop: marker=acked:handling:1022710.1796699874.5267xa queue_sequence=1
+watcher: recovery state could not be persisted; retaining stale lock evidence
+After cleanup timeout: retained_owner=1024349 marker=acked:handling:1022710.1796699874.5267xa
+Current watcher wait status=1
+Before teardown: marker=acked:handling:1022710.1796699874.5267xa singleton=1032068
+
+--- owner.out ---
+watcher: started pid=1024349 (beacon fresh)
+watcher: FAILED - watcher cycle exited 1 without an actionable reason
+
+--- arm.out ---
+watcher: started pid=1032068 (beacon fresh)
+
+--- state/.watcher-down ---
+pending:downtime:1032068.1796699884.GAdY2c
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=1024317	watcher_pid=1024349	origin=started	started_at=1	ended_at=2	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=0	lock_before=none	lock_after=pid:1024349	successor=none
+arm_pid=1024317	watcher_pid=1024349	origin=started	started_at=1796699875	ended_at=1796699879	exit_code=1	signal=none	reason=nonzero-exit	beacon_age=4	lock_before=pid:1024349|identity:linux-starttime=33925231	lock_after=pid:1024349|identity:linux-starttime=33925231	successor=none
+arm_pid=1025107	watcher_pid=1024349	origin=attached	started_at=1796699875	ended_at=1796699879	exit_code=unknown	signal=unknown	reason=taken-over	beacon_age=4	lock_before=pid:1024349|identity:linux-starttime=33925231	lock_after=pid:none|identity:none	successor=started:1032068
+arm_pid=1025107	watcher_pid=1032068	origin=started	started_at=1796699879	ended_at=1796699884	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=5	lock_before=pid:1032068|identity:linux-starttime=33925640	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+not ok - take-over used a previous boot's TERM record and suppressed recovery for this watcher

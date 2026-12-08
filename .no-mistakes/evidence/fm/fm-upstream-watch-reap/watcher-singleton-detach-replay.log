@@ -1,0 +1,56 @@
+Previous revision c9296747
+
+>>> test_contended_stop_handover interrupt forwarded 1 '' detach
+watcher: recovery state could not be persisted; retaining stale lock evidence
+
+--- owner.out ---
+watcher: started pid=938261 (beacon fresh)
+
+--- arm.out ---
+watcher: already running
+watcher: FAILED - cycle ended without an actionable reason
+
+--- state/.watcher-down ---
+acked:handling:936563.1796699807.JPq3OI
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=938225	watcher_pid=938261	origin=started	started_at=1796699808	ended_at=1796699809	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=1	lock_before=pid:938261|identity:linux-starttime=33918542	lock_after=pid:938261|identity:linux-starttime=33918542	successor=none
+arm_pid=940729	watcher_pid=940767	origin=started	started_at=1796699809	ended_at=1796699820	exit_code=0	signal=none	reason=unexpected-clean-exit	beacon_age=12	lock_before=pid:none|identity:none	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+not ok - a concurrent re-arm did not claim the singleton during handover
+
+Previous revision fixture exit=1
+
+Target revision 2ce3a4f9
+
+>>> test_contended_stop_handover interrupt forwarded 1 '' detach
+Before stop: marker=acked:handling:988217.1796699845.u50WjC queue_sequence=1 watcher=989546
+At stop: marker=acked:handling:988217.1796699845.u50WjC queue_sequence=1
+watcher: recovery state could not be persisted; retaining stale lock evidence
+cat: {run-worktree}/.watch-handover-gate/tmp/fm-watch-arm-tests.5gTpVU/contended-stop-interrupt-forwarded-1-detach/state/.watch.lock/pid: No such file or directory
+After cleanup timeout: retained_owner= marker=acked:handling:988217.1796699845.u50WjC
+Before teardown: successor=991132 marker=acked:handling:988217.1796699845.u50WjC queue_sequence=1 queue_bytes=0
+
+--- owner.out ---
+watcher: started pid=989546 (beacon fresh)
+
+--- arm.out ---
+watcher: started pid=991132 (beacon fresh)
+
+--- state/.watcher-down ---
+pending:downtime:991132.1796699847.M8AMgb
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=989524	watcher_pid=989546	origin=started	started_at=1796699845	ended_at=1796699847	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=2	lock_before=pid:989546|identity:linux-starttime=33922282	lock_after=pid:989546|identity:linux-starttime=33922282	successor=none
+arm_pid=991115	watcher_pid=991132	origin=started	started_at=1796699847	ended_at=1796699847	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=0	lock_before=pid:991132|identity:linux-starttime=33922431	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: interrupt handles a retained singleton (forwarded TERM, cleanup bound 1)

@@ -1,0 +1,38 @@
+Executing test_contended_stop_handover take-over forwarded 1   queue
+
+[marker published after the stop snapshot]
+pending:downtime:1362557.1796700162.gqA0Im
+
+[fm-wake-drain.sh]
+1796700162	2	signal	during-handover	signal: work published after the stop snapshot
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 2 --recovery-generation 1362557.1796700162.gqA0Im
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 registered custom check(s), but no live watcher process holds this home lock (last beat: 1s ago).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+watch-arm: take-over handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+[owner.out]
+watcher: started pid=1360843 (beacon fresh)
+watcher: FAILED - watcher cycle exited 143 without an actionable reason
+
+[arm.out]
+check: rearm-resurface
+
+[state/.watch-cycle-exits.log]
+arm_pid=1360809	watcher_pid=1360843	origin=started	started_at=1796700162	ended_at=1796700164	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=2	lock_before=pid:1360843|identity:linux-starttime=33953958 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	lock_after=pid:1360843|identity:linux-starttime=33953958 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	successor=none
+arm_pid=1362412	watcher_pid=1360843	origin=attached	started_at=1796700162	ended_at=1796700164	exit_code=unknown	signal=unknown	reason=taken-over	beacon_age=2	lock_before=pid:1360843|identity:linux-starttime=33953958 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	lock_after=pid:1360843|identity:linux-starttime=33953958 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	successor=none
+arm_pid=1362412	watcher_pid=1364940	origin=started	started_at=1796700164	ended_at=1796700164	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:1360843|identity:linux-starttime=33953958 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	lock_after=pid:none|identity:none	successor=none
+
+[state/.watcher-down]
+announced:handling:1362557.1796700162.gqA0Im
+
+[state/.wake-queue]
+1796700162	2	signal	during-handover	signal: work published after the stop snapshot
+
+[marker captured before stop]
+acked:handling:1358991.1796700161.IqN71o

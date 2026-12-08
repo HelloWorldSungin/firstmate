@@ -1,0 +1,210 @@
+
+Base commit 555ba7cc6e99fa6d05183e42758a97b12ddefd8e
+
+>>> test_contended_stop_handover take-over forwarded
+Before stop: marker=acked:handling:924839.1796699801.E8RhlX queue_sequence=1 watcher=925458
+At stop: marker=acked:handling:924839.1796699801.E8RhlX queue_sequence=1
+watcher: recovery state could not be persisted; retaining stale lock evidence
+After cleanup timeout: retained_owner=925458 marker=acked:handling:924839.1796699801.E8RhlX
+At resurface: marker=announced:downtime:926749.1796699803.ja6qlZ queue_sequence=1 queue_bytes=0
+
+--- owner.out ---
+watcher: started pid=925458 (beacon fresh)
+watcher: FAILED - watcher cycle exited 143 without an actionable reason
+
+--- arm.out ---
+watcher: started pid=926749 (beacon fresh)
+check: rearm-resurface
+
+--- state/.watcher-down ---
+announced:downtime:926749.1796699803.ja6qlZ
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=925443	watcher_pid=925458	origin=started	started_at=1796699801	ended_at=1796699803	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=2	lock_before=pid:925458|identity:linux-starttime=33917893	lock_after=pid:925458|identity:linux-starttime=33917893	successor=none
+arm_pid=925935	watcher_pid=925458	origin=attached	started_at=1796699802	ended_at=1796699803	exit_code=unknown	signal=unknown	reason=taken-over	beacon_age=2	lock_before=pid:925458|identity:linux-starttime=33917893	lock_after=pid:925458|identity:linux-starttime=33917893	successor=started:926749
+arm_pid=925935	watcher_pid=926749	origin=started	started_at=1796699803	ended_at=1796699803	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:926749|identity:linux-starttime=33918030	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: take-over handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+Target commit 2ce3a4f9292270cbd7419e23bf536d6d8da6ecc4
+
+>>> test_contended_stop_handover take-over forwarded
+Before stop: marker=acked:handling:927513.1796699803.aSOOpw queue_sequence=1 watcher=928120
+At stop: marker=acked:handling:927513.1796699803.aSOOpw queue_sequence=1
+watcher: recovery state could not be persisted; retaining stale lock evidence
+After cleanup timeout: retained_owner=928120 marker=acked:handling:927513.1796699803.aSOOpw
+Before teardown: successor=929342 marker=acked:handling:927513.1796699803.aSOOpw queue_sequence=1 queue_bytes=0
+
+--- owner.out ---
+watcher: started pid=928120 (beacon fresh)
+watcher: FAILED - watcher cycle exited 143 without an actionable reason
+
+--- arm.out ---
+watcher: started pid=929342 (beacon fresh)
+
+--- state/.watcher-down ---
+pending:downtime:929342.1796699805.wZE4kO
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=928104	watcher_pid=928120	origin=started	started_at=1796699804	ended_at=1796699805	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=1	lock_before=pid:928120|identity:linux-starttime=33918121	lock_after=pid:928120|identity:linux-starttime=33918121	successor=none
+arm_pid=928643	watcher_pid=928120	origin=attached	started_at=1796699804	ended_at=1796699805	exit_code=unknown	signal=unknown	reason=taken-over	beacon_age=1	lock_before=pid:928120|identity:linux-starttime=33918121	lock_after=pid:none|identity:none	successor=started:929342
+arm_pid=928643	watcher_pid=929342	origin=started	started_at=1796699805	ended_at=1796699805	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=0	lock_before=pid:929342|identity:linux-starttime=33918228	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: take-over handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+>>> test_contended_stop_handover take-over forwarded
+Before stop: marker=acked:handling:930916.1796699805.crhbRR queue_sequence=1 watcher=932445
+At stop: marker=pending:downtime:933667.1796699806.efQmi8 queue_sequence=2
+watcher: recovery state could not be persisted; retaining stale lock evidence
+After cleanup timeout: retained_owner=932445 marker=pending:downtime:933667.1796699806.efQmi8
+At resurface: marker=announced:downtime:933667.1796699806.efQmi8 queue_sequence=2 queue_bytes=76
+1796699806	2	signal	during-handover	signal: new work arrived after snapshot
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 2 --recovery-generation 933667.1796699806.efQmi8
+
+--- owner.out ---
+watcher: started pid=932445 (beacon fresh)
+watcher: FAILED - watcher cycle exited 143 without an actionable reason
+
+--- arm.out ---
+check: rearm-resurface
+
+--- state/.watcher-down ---
+announced:handling:933667.1796699806.efQmi8
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=932414	watcher_pid=932445	origin=started	started_at=1796699806	ended_at=1796699807	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=1	lock_before=pid:932445|identity:linux-starttime=33918324	lock_after=pid:932445|identity:linux-starttime=33918324	successor=none
+arm_pid=933423	watcher_pid=932445	origin=attached	started_at=1796699806	ended_at=1796699807	exit_code=unknown	signal=unknown	reason=taken-over	beacon_age=1	lock_before=pid:932445|identity:linux-starttime=33918324	lock_after=pid:932445|identity:linux-starttime=33918324	successor=none
+arm_pid=933423	watcher_pid=935112	origin=started	started_at=1796699807	ended_at=1796699807	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:932445|identity:linux-starttime=33918324	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+1796699806	2	signal	during-handover	signal: new work arrived after snapshot
+
+--- state/.wake-queue.seq ---
+2
+
+watch-arm: take-over handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+Base commit 555ba7cc6e99fa6d05183e42758a97b12ddefd8e
+
+>>> test_contended_stop_handover interrupt forwarded
+Before stop: marker=acked:handling:937962.1796699808.MD00z1 queue_sequence=1 watcher=939417
+At stop: marker=acked:handling:937962.1796699808.MD00z1 queue_sequence=1
+watcher: recovery state could not be persisted; retaining stale lock evidence
+After cleanup timeout: retained_owner=939417 marker=acked:handling:937962.1796699808.MD00z1
+At resurface: marker=announced:downtime:942308.1796699810.P3E7RW queue_sequence=1 queue_bytes=0
+
+--- owner.out ---
+watcher: started pid=939417 (beacon fresh)
+
+--- arm.out ---
+check: rearm-resurface
+
+--- state/.watcher-down ---
+announced:downtime:942308.1796699810.P3E7RW
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=939393	watcher_pid=939417	origin=started	started_at=1796699808	ended_at=1796699810	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=2	lock_before=pid:939417|identity:linux-starttime=33918580	lock_after=pid:939417|identity:linux-starttime=33918580	successor=none
+arm_pid=942265	watcher_pid=942308	origin=started	started_at=1796699810	ended_at=1796699810	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:939417|identity:linux-starttime=33918580	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: interrupt handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+Target commit 2ce3a4f9292270cbd7419e23bf536d6d8da6ecc4
+
+>>> test_contended_stop_handover interrupt forwarded
+Before stop: marker=acked:handling:944570.1796699810.fPPyAD queue_sequence=1 watcher=945872
+At stop: marker=acked:handling:944570.1796699810.fPPyAD queue_sequence=1
+watcher: recovery state could not be persisted; retaining stale lock evidence
+After cleanup timeout: retained_owner=945872 marker=acked:handling:944570.1796699810.fPPyAD
+Before teardown: successor=947482 marker=acked:handling:944570.1796699810.fPPyAD queue_sequence=1 queue_bytes=0
+
+--- owner.out ---
+watcher: started pid=945872 (beacon fresh)
+
+--- arm.out ---
+watcher: started pid=947482 (beacon fresh)
+
+--- state/.watcher-down ---
+pending:downtime:947482.1796699812.6dLPvl
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=945847	watcher_pid=945872	origin=started	started_at=1796699811	ended_at=1796699812	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=1	lock_before=pid:945872|identity:linux-starttime=33918840	lock_after=pid:945872|identity:linux-starttime=33918840	successor=none
+arm_pid=947429	watcher_pid=947482	origin=started	started_at=1796699812	ended_at=1796699812	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=0	lock_before=pid:947482|identity:linux-starttime=33918918	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: interrupt handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+>>> test_contended_stop_handover interrupt forwarded
+Before stop: marker=acked:handling:949427.1796699813.eGh8WJ queue_sequence=1 watcher=950334
+At stop: marker=pending:downtime:951113.1796699813.dbNa8y queue_sequence=2
+watcher: recovery state could not be persisted; retaining stale lock evidence
+After cleanup timeout: retained_owner=950334 marker=pending:downtime:951113.1796699813.dbNa8y
+At resurface: marker=announced:downtime:951113.1796699813.dbNa8y queue_sequence=2 queue_bytes=76
+1796699813	2	signal	during-handover	signal: new work arrived after snapshot
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 2 --recovery-generation 951113.1796699813.dbNa8y
+
+--- owner.out ---
+watcher: started pid=950334 (beacon fresh)
+
+--- arm.out ---
+check: rearm-resurface
+
+--- state/.watcher-down ---
+announced:handling:951113.1796699813.dbNa8y
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=950302	watcher_pid=950334	origin=started	started_at=1796699813	ended_at=1796699814	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=1	lock_before=pid:950334|identity:linux-starttime=33919051	lock_after=pid:950334|identity:linux-starttime=33919051	successor=none
+arm_pid=952170	watcher_pid=952210	origin=started	started_at=1796699814	ended_at=1796699814	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:950334|identity:linux-starttime=33919051	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+1796699813	2	signal	during-handover	signal: new work arrived after snapshot
+
+--- state/.wake-queue.seq ---
+2
+
+watch-arm: interrupt handles a retained singleton (forwarded TERM, cleanup bound 1)
+
+>>> test_contended_stop_handover interrupt forwarded
+Before stop: marker=acked:handling:954528.1796699815.ZSpZrD queue_sequence=1 watcher=955550
+At stop: marker=pending:downtime:956286.1796699815.wPGGT2 queue_sequence=1
+watcher: recovery state could not be persisted; retaining stale lock evidence
+After cleanup timeout: retained_owner=955550 marker=pending:downtime:956286.1796699815.wPGGT2
+At resurface: marker=announced:downtime:956286.1796699815.wPGGT2 queue_sequence=1 queue_bytes=0
+
+--- owner.out ---
+watcher: started pid=955550 (beacon fresh)
+
+--- arm.out ---
+check: rearm-resurface
+
+--- state/.watcher-down ---
+announced:downtime:956286.1796699815.wPGGT2
+
+--- state/.watch-cycle-exits.log ---
+arm_pid=955526	watcher_pid=955550	origin=started	started_at=1796699815	ended_at=1796699816	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=1	lock_before=pid:955550|identity:linux-starttime=33919260	lock_after=pid:955550|identity:linux-starttime=33919260	successor=none
+arm_pid=957009	watcher_pid=957033	origin=started	started_at=1796699816	ended_at=1796699816	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:955550|identity:linux-starttime=33919260	lock_after=pid:none|identity:none	successor=none
+
+--- state/.wake-queue ---
+
+--- state/.wake-queue.seq ---
+1
+
+watch-arm: interrupt handles a retained singleton (forwarded TERM, cleanup bound 1)

@@ -1,0 +1,9 @@
+Executing test_interrupted_unready_arm_joins_watcher_within_adapter_retirement_window before-snapshot
+
+watch-arm: an unready arm retires after queue contention (before-snapshot)
+
+[state/.watch-cycle-exits.log]
+arm_pid=1365341	watcher_pid=1365371	origin=started	started_at=1796700164	ended_at=1796700164	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=999999	lock_before=pid:none|identity:none	lock_after=pid:none|identity:none	successor=none
+
+[state/.watcher-down]
+pending:downtime:1365371.1796700164.P57LMe

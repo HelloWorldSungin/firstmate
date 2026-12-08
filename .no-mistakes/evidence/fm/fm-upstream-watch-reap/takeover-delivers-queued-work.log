@@ -1,0 +1,24 @@
+Executing test_take_over_owns_a_fresh_cycle_and_keeps_queued_work_surfacing
+
+watch-arm: --take-over owns a fresh cycle without a recovery wake and still surfaces queued work
+
+[owner.out]
+watcher: started pid=1381070 (beacon fresh)
+watcher: FAILED - watcher cycle exited 143 without an actionable reason
+
+[arm.out]
+check: rearm-resurface
+
+[state/.watch-cycle-exits.log]
+arm_pid=1381032	watcher_pid=1381070	origin=started	started_at=1796700169	ended_at=1796700170	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=1	lock_before=pid:1381070|identity:linux-starttime=33954643 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	lock_after=pid:none|identity:none	successor=none
+arm_pid=1383980	watcher_pid=1381070	origin=attached	started_at=1796700170	ended_at=1796700170	exit_code=unknown	signal=unknown	reason=taken-over	beacon_age=1	lock_before=pid:1381070|identity:linux-starttime=33954643 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	lock_after=pid:none|identity:none	successor=started:1385044
+arm_pid=1383980	watcher_pid=1385044	origin=started	started_at=1796700170	ended_at=1796700173	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=1	lock_before=pid:1385044|identity:linux-starttime=33954740 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	lock_after=pid:none|identity:none	successor=none
+arm_pid=1389244	watcher_pid=1389262	origin=started	started_at=1796700173	ended_at=1796700174	exit_code=143	signal=TERM	reason=signal-exit	beacon_age=1	lock_before=pid:1389262|identity:linux-starttime=33955076 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	lock_after=pid:none|identity:none	successor=none
+arm_pid=1389768	watcher_pid=1389262	origin=attached	started_at=1796700173	ended_at=1796700174	exit_code=unknown	signal=unknown	reason=taken-over	beacon_age=1	lock_before=pid:1389262|identity:linux-starttime=33955076 cmdline-hex=62617368002f686f6d652f73756e67696e2f2e6e6f2d6d697374616b65732f776f726b74726565732f6263383433326637633966382f30314d3939503343423057464244444a3550544347324d3433352f62696e2f666d2d77617463682e736800	lock_after=pid:none|identity:none	successor=none
+arm_pid=1389768	watcher_pid=1390208	origin=started	started_at=1796700174	ended_at=1796700174	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:none|identity:none	lock_after=pid:none|identity:none	successor=none
+
+[state/.watcher-down]
+announced:downtime:1389697.1796700173.uTMWCq
+
+[state/.wake-queue]
+1796700173	2	signal	take-over	signal: fixture still queued for main
