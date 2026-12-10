@@ -1,0 +1,19 @@
+Base   9c2397f8fd54: ci.revalidate_repairs is unset in repo YAML
+Target 1c49b9e44f9f: ci.revalidate_repairs = true (YAML boolean)
+All other repo configuration values equal the base.
+no-mistakes version v1.106.1 (5732d1e) 2026-10-31T05:16:02Z
+
+no-mistakes ci-workflow with ci.revalidate_repairs = 'not-a-bool'
+ci-workflow: parse repo config: yaml: unmarshal errors:
+  line 2: cannot unmarshal !!str `not-a-bool` into bool
+exit 1
+
+no-mistakes ci-workflow with ci.revalidate_repairs = True
+✓  CI workflow generated
+        {run-worktree}/.nm-config-check-k6bq_zzb/repo/.github/workflows/ci.yml
+
+  Commit and push this file to enable GitHub checks:
+  git add .github/workflows/ci.yml && git commit -m 'ci: register workflow'
+exit 0
+
+The workflow generator exercised config decoding only. No CI repair or pipeline was run.
