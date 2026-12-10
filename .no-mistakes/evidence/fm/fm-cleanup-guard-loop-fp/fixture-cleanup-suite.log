@@ -1,0 +1,11 @@
+ok - fm_test_tmproot cleans up its fixture root on normal exit
+ok - fm_test_tmproot cleans up its fixture root on SIGTERM
+ok - the cleanup registry cannot be injected through path precreation
+ok - failed fixture registration rolls back the new root
+ok - the orphan sweep reaps only old fixtures without a live owner
+ok - the orphan sweep reaps read-only package fixtures
+ok - test registries and fixture roots stay out of a git worktree TMPDIR
+ok - fm_test_cleanup stops an orphaned poller that names its fixture root
+ok - fm_test_cleanup stops a recorded pid that does not name its fixture root
+ok - fm_test_cleanup spares a recorded pid the kernel reused
+exit=0

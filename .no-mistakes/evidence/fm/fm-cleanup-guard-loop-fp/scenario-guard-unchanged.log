@@ -1,0 +1,15 @@
+---- command: bash tests/fm-watcher-lock.test.sh
+rc=0 
+---- command: while IFS=$'	' read -r pid start; do kill -s TERM "$pid"; done < "$FM_TEST_PID_REGISTRY"
+rc=0 
+---- command: for p in 3605546 3605591; do kill "$p" 2>/dev/null || true; done
+rc=0 
+---- command: pkill -f fm-watch
+rc=2 {"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[broad-watcher-kill] a broad process kill targeting the firstmate watcher is forbidden"}
+{"decision":"
+---- command: pkill -f fm-watcher-lock-tests
+rc=2 {"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[broad-watcher-kill] a broad process kill targeting the firstmate watcher is forbidden"}
+{"decision":"
+---- command: for p in $(pgrep -f fm-watch); do kill $p; done
+rc=2 {"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[broad-watcher-kill] a broad process kill targeting the firstmate watcher is forbidden"}
+{"decision":"

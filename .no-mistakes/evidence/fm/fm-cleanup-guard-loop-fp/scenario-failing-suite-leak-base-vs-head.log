@@ -1,0 +1,16 @@
+===== tree=base (/tmp/fm-pidreap-scn.iepHdZ/base) =====
+started holder=3595480 watcher=3595481 lockpid=3595481
+3595480 sleep 300
+3595481 bash /tmp/fm-pidreap-scn.iepHdZ/base/bin/fm-watch.sh
+not ok - simulated assertion failure before the test stopped its own processes
+suite exit=1
+AFTER TEARDOWN pid 3595480 STILL RUNNING: sleep 300
+AFTER TEARDOWN pid 3595481 gone
+===== tree=head ({run-worktree}) =====
+started holder=3605546 watcher=3605591 lockpid=3605591
+3605546 sleep 300
+3605591 bash {run-worktree}/bin/fm-watch.sh
+not ok - simulated assertion failure before the test stopped its own processes
+suite exit=1
+AFTER TEARDOWN pid 3605546 gone
+AFTER TEARDOWN pid 3605591 gone
